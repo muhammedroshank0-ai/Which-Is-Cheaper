@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Which Is Cheaper?</title>
+<style>
+body { font-family: Arial; background: #f3f7f2; text-align: center; }
+.row { display: flex; gap: 10px; width: 320px; margin: 0 auto; }
+.col { flex: 1; }
+input, select, button { width: 100%; padding: 10px; margin-bottom: 8px; box-sizing: border-box; }
+button { background: #2a9d4f; color: white; border: 0; border-radius: 6px; }
+#out { width: 320px; margin: 10px auto; padding: 15px; box-sizing: border-box; background: white; border-radius: 10px; white-space: pre-line; }
+</style>
+</head>
+<body>
+<h3>&#128722; Which Is Cheaper?</h3>
+<div class="row">
+  <div class="col">
+    <b>Product A</b>
+    <input id="p1" type="number" placeholder="Price">
+    <input id="q1" type="number" placeholder="Quantity">
+    <select id="u1"><option value="1">g / ml</option><option value="1000">kg / L</option></select>
+  </div>
+  <div class="col">
+    <b>Product B</b>
+    <input id="p2" type="number" placeholder="Price">
+    <input id="q2" type="number" placeholder="Quantity">
+    <select id="u2"><option value="1">g / ml</option><option value="1000">kg / L</option></select>
+  </div>
+</div>
+<button onclick="check()" style="width:320px">Compare</button>
+<div id="out">Fill both products and tap Compare</div>
+
+<script>
+function val(id) {
+  return Number(document.getElementById(id).value);
+}
+
+function check() {
+  var out = document.getElementById("out");
+  var a = val("p1") / (val("q1") * val("u1")) * 100;
+  var b = val("p2") / (val("q2") * val("u2")) * 100;
+
+  if (!isFinite(a) || !isFinite(b) || a <= 0 || b <= 0) {
+    out.innerText = "Please fill all the boxes";
+    return;
+  }
+  if (a == b) {
+    out.innerText = "Both cost the same!";
+    return;
+  }
+
+  var low = Math.min(a, b);
+  var high = Math.max(a, b);
+  var more = Math.round((high - low) / low * 100);
+  var winner = a < b ? "A" : "B";
+
+  out.innerText = "\u2705 Product " + winner + " is cheaper!\n" +
+    "A: \u20B9" + a.toFixed(2) + " per 100 g/ml\n" +
+    "B: \u20B9" + b.toFixed(2) + " per 100 g/ml\n" +
+    "The other one costs" + more + "% more";
+}
+</script>
+</body>
+</html>
